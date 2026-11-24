@@ -228,28 +228,32 @@ keyshape ▢ ▣ : InventoryBookOfEarth;
 keyshape ◬ ◭ : InventoryIronOre InventoryMithrilOre;
 keyshape ▭ ▬ : InventoryToolkit InventoryWoodenPlank;
 keyshape ▽ ▼ : EarthKey VineKey AxeKey BloodyAxeKey StoneKey IronKey CrystalKey;
-keyshape ⊖ ◒ : InventoryBowlOfFaeDust InventoryCanofEnchantedPurpleInk InventoryKegOfDragonbrew;
+keyshape ⊖ ◒ : InventoryBowlOfFaeDust InventoryCanofEnchantedPurpleInk InventoryKegOfDragonbrew InventoryJarOfCorrosiveAcid;
 keyshape ▢ ▤ : InventoryScrollSpiritDispelMagic;
-keyshape ◴ ◕ : InventoryPurpleRoot;
+keyshape ◴ ◕ : InventoryPurpleRoot InventoryHunkOfFlesh;
 keyshape ◸ ◤ : InventoryPickAxe InventoryShovel;
 keyshape ⊙ ⊛ : InventoryMoondropFlower InventoryVine;
 keyshape ▱ ▰ : InventoryIronLever;
+keyshape △ ▲ : InventoryEarthFigurine InventoryAirFigurine InventoryWaterFigurine InventoryFireFigurine;
+keyshape ○ ● : InventoryAirFragment InventoryWaterFragment InventoryFireFragment InventoryEarthFragment;
 
-keycolour red: InventoryRedCrystal;
+keycolour red: InventoryRedCrystal InventoryHunkOfFlesh;
 keycolour orange: InventoryPowerCore;
 keycolour black: InventoryGearMouldEmpty;
-keycolour fire: InventoryGearMouldFilled InventoryHotIron InventoryKegOfDragonbrew;
+keycolour fire: InventoryGearMouldFilled InventoryHotIron InventoryKegOfDragonbrew InventoryFireFragment InventoryFireFigurine;
 keycolour ice: InventoryMithril*;
 keycolour brown: EarthKey InventoryBookOfEarth;
-keycolour darkgreen: VineKey InventoryVine;
+keycolour darkgreen: VineKey InventoryVine InventoryEarthFragment InventoryEarthFigurine;
 keycolour black: IronKey InventoryIronOre InventoryIronBar;
 keycolour red: BloodyAxeKey;
 keycolour grey: StoneKey AxeKey;
-keycolour purple: InventoryPurpleRoot InventoryCanofEnchantedPurpleInk InventoryScrollSpiritDispelMagic;
+keycolour purple: InventoryPurpleRoot InventoryCanofEnchantedPurpleInk InventoryScrollSpiritDispelMagic InventoryJarOfCorrosiveAcid;
 keycolour lightblue: InventoryBowlOfFaeDust InventoryMoondropFlower;
 keycolour tan: InventoryToolkit;
 keycolour brown: InventoryWoodenPlank;
 keycolour cyan: CrystalKey InventoryCyanCrystal;
+keycolour teal: InventoryWaterFragment InventoryWaterFigurine;
+keycolour white: InventoryAirFragment InventoryAirFigurine;
 
 # Custom tags.
 # Hedon puts the entire description in the tag field, so they scan as things like
