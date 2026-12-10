@@ -145,5 +145,8 @@ class DoomLocation(DoomReachable):
                     for key in self.parent.keys_for_map(self.pos.map))
             ])
 
+        if self.has_flag('secret'):
+            self.categories |= {'secret'}
+
     def access_rule(self, world):
         return super().access_rule(world, self.parent, self.parent.get_map(self.pos.map))

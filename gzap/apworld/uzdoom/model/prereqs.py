@@ -33,9 +33,7 @@ def string_to_rule(world, wad, map, string):
     case 'weapon':  # weapon/TYPENAME/{want,need}
       return weapon_prereq(world, wad, map, *fields[1:])
     case 'flag':  # flag/FLAGNAME
-      # Flags don't impose prerequisites but instead change other things about
-      # the region or location.
-      return True_()
+      return flag_prereq(world, wad, map, *fields[1:])
     case _:
       raise RuntimeError(f'Unknown prerequisite {string}')
 
@@ -126,3 +124,17 @@ def region_prereq(world, wad, map, mapname, subregion = None):
     return CanReachRegion(mapname)
   else:
     return CanReachRegion(f'{mapname}/{subregion}')
+
+def flag_prereq(world, wad, map, flag):
+  match flag:
+    case 'unreachable':
+      # Cannot be reached in normal play.
+      return False_()
+    case 'secret':
+      # Reachable, but only if the player has turned on secrets.
+      return True_(options=[OptionFilter(world.options.secrets.__class__, 0, operator='gt')])
+    case _:
+      # TODO: flag/tricky and possibly flag/cryptic, for paths that are
+      # (respectively) hard to execute, or easy to execute but hard to know
+      # about in the first place
+      raise RuntimeError(f'Unknown flag in prerequisites for {map}: flag/{flag}')

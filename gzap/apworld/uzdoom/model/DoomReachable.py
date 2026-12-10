@@ -33,10 +33,17 @@ class DoomReachable:
         return self.debug_name
 
     def has_flag(self, flag):
+        """
+        True if this reachable has this flag in *every* set of prereqs, e.g. a
+        region is only considered "secret" in its entirety if all paths to it
+        have flag/secret.
+        """
+        if not self.tuning:
+            return False
         for tuning in self.tuning:
-            if 'flag/'+flag in tuning:
-                return True
-        return False
+            if 'flag/'+flag not in tuning:
+                return False
+        return True
 
     def record_tuning(self, keys: List[str] | None, unreachable: bool = None):
         """

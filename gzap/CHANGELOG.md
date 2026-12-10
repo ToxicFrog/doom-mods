@@ -15,6 +15,12 @@
     should also solve it in the general case even for future wad apworlds.
   - apworlds generated with the command line tool no longer infer an incorrect
     wad name when the tuning files have multiple `.` in them.
+  - Locations or regions with `flag/secret` in their prereqs are now only
+    considered to be secrets (for the purposes of generation) if *all* paths to
+    them have that flag. This allows for logic containing non-secret locations
+    that have different logical access requirements when secrets are enabled.
+  - Secret locations now always belong to the `secret` category for the purposes
+    of location filtering in the yaml.
 
 # 0.9.3
 
