@@ -10,6 +10,11 @@ class ::HazardSuit : ::BaseUpgrade {
     // - received damage type == floor damage type
     // - damage is <= configured hurtfloor damage (it may be < because the player
     //   has other protections, e.g. Tough as Nails)
+    // TODO: this is known not to work in wads, such as Hedon, that use the ACS
+    // SectorDamage() to implement hurtfloors.
+    // In Hedon these are all Fire, Lava, or Acid damage.
+    // Workarounds? Can we add a BONSAIRC entry saying which damagetypes should
+    // be considered hurtfloor damage, perhaps?
     if (shot || attacker) return damage;
     if (!pawn.curSector.damageamount || pawn.curSector.damagetype != attacktype) return damage;
     if (damage > pawn.curSector.damageAmount) return damage;
