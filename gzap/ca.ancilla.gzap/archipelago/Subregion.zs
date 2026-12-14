@@ -24,16 +24,51 @@ class ::Subregion play {
   }
 
   void FillStartingPrereqs(::Region region) {
+    // If our previous region was a metaregion (i.e. enclosed in [...])
+    // Or if our previous region had a metaregion as a dependency
+    // We insert a dependency on that, plus all active keys not present in the
+    // metaregion.
+    // Otherwise, we just insert a dependency on the previous region + all of
+    // our active keys.
     let apstate = ::RandoState.Get();
+    ::Subregion metaregion;
+
+    if (apstate.subregion) {
+      // Is the current region a metaregion, or does the current region depend
+      // on a metaregion? If so, copy that over.
+      metaregion = apstate.subregion.FindMetaregion(apstate);
+      if (metaregion) {
+        self.prereqs.Insert("map/"..metaregion.map.."/"..metaregion.name);
+      } else {
+        // Otherwise just insert a dependency on the current region into the
+        // new region.
+        self.prereqs.Insert("map/"..apstate.subregion.map.."/"..apstate.subregion.name);
+      }
+    }
+
     foreach (k, v : apstate.GetCurrentRegion().keys) {
-      if (v.held && v.enabled) {
+      // Insert all active keys *except* those covered by the metaregion, if
+      // there is one.
+      if (v.held && v.enabled && (!metaregion || !metaregion.prereqs.Contains("key/"..v.typename))) {
         self.prereqs.Insert("key/" .. v.typename);
       }
     }
-    // Also insert a dependency on the currently active subregion, if any.
-    if (apstate.subregion) {
-      self.prereqs.Insert("map/"..apstate.subregion.map.."/"..apstate.subregion.name);
+  }
+
+  ::Subregion FindMetaregion(::RandoState apstate) {
+    if (self.name.Left(1) == "[") {
+      return self;
     }
+    foreach (prereq : self.prereqs.contents) {
+      Array<string> tokens;
+      prereq.Split(tokens, "/");
+      if (tokens.Size() != 3 || tokens[0] != "map") continue;
+      if (tokens[2].Left(1) == "[") {
+        let region = apstate.GetRegion(tokens[1]);
+        return region.subregions.GetIfExists(tokens[2]);
+      }
+    }
+    return null;
   }
 
   bool HasPrereq(string prereq) const {

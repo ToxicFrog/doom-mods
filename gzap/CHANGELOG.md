@@ -1,5 +1,9 @@
 # Unreleased
 
+- For logic developers:
+  - Regions with names in `[square brackets]` are considered "metaregions" that
+    group regions together. This does not affect logic, but the logic dashboard
+    will handle them slightly differently when defining new regions.
 - Changed:
   - New name disambiguation algorithm. This will result in a lot of location
     renames, but also produces much better results when regions are involved.

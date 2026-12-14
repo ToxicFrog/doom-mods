@@ -1,5 +1,8 @@
 # Adding New WADs
 
+<!-- TODO: scanning, tuning, and publishing should probably be split into
+individual files. This one is getting unwieldy. -->
+
 Internally, UZArchipelago works by loading a *logic file* for each supported wad.
 This file contains a record of all levels and actors in the wad; optionally, it
 also contains a *tuning journal*, information recorded from actual play that it
@@ -261,6 +264,18 @@ move them to the start of the tuning journal before publishing it.
 As with individual locations, you can define alternate access rules for a region
 by duplicating its entry in the tuning file and listing different rules for the
 duplicate.
+
+##### Metaregions
+
+By convention, regions with names surrounded by `[square brackets]` are
+"metaregions" that contain no locations, only other regions. These are useful to
+group together multiple regions that have the same access requirements, but
+benefit from different names to more clearly describe their position in the map.
+
+The logic dashboard has some special support for these: if you define a new
+region, and the previous region had a metaregion as a prerequisite, the new
+region will have the same metaregion, and will not directly depend on any keys
+that the metaregion lists as requirements.
 
 ### Custom code
 
