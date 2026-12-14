@@ -111,9 +111,15 @@ class UZDoomContext(SuperContext):
             ])
 
     async def get_username(self):
-        if not self.username:
-            logger.info("Getting slot name from uzdoom...")
+        if not self.username and not self.found_uzdoom.is_set():
+            logger.info("Awaiting slot name from uzdoom...")
             await self.found_uzdoom.wait()
+
+        if not self.username:
+            logger.info("No slot name on command line or received from uzdoom!")
+            logger.info("Enter the slot name:")
+            self.username = await self.console_input()
+        else:
             logger.info(f"Got slot name: {self.username}")
         self.auth = self.username
 
@@ -176,6 +182,8 @@ class UZDoomContext(SuperContext):
             # the player has and what checks they should send out, as otherwise
             # we will re-send them on connect and end up releasing checks from
             # the wrong wad.
+            # FIXME: the game sometimes ends up picking up messages (and items?)
+            # from the previous run anyways.
             logger.info(f"Connected to UZDoom: {slot} playing {wad} with seed {seed}.")
             if self.wad_logic:
                 logger.info("Discarding previous game info, as it doesn't match.")
@@ -362,7 +370,7 @@ def main(*args):
     Utils.init_logging("UZDoomClient")
     parser = get_base_parser()
     parser.add_argument("--wad", default=None, help="Use this WAD name instead of getting it from UZDoom")
-    parser.add_argument("--slot", default=None, help="Use this slot name instead of getting it from UZDoom")
+    parser.add_argument("--name", default=None, help="Use this slot name instead of getting it from UZDoom")
     parser.add_argument("--uz5-log-dir", default=None, help="EXPERIMENTAL. Path to directory that UZDoom 5.0.x saves its logs in. Do not use this unless you are using UZDoom 5.")
 
     colorama.init()
@@ -394,7 +402,7 @@ def main(*args):
     async def actual_main(args, ipc_dir, ipc_log):
         # TODO: it would be nice if we could start the tuning-file writer here
         # even if not connected to the server.
-        ctx = UZDoomContext(args.connect, args.password, gzd_dir, ipc_log, args.wad, args.slot)
+        ctx = UZDoomContext(args.connect, args.password, gzd_dir, ipc_log, args.wad, args.name)
         await ctx.start_tasks()
         if args.connect:
             await ctx.connect(ctx.server_address)
