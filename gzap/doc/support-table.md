@@ -52,7 +52,7 @@ here may result in glitches.
 | [Doom 2]                         |   32 |     116 |    392 |     616 | complete | v1.9 |
 | [FreeDoom]                       |   36 |     176 |    404 |     694 | basic    | [v0.13.0](https://freedoom.github.io/download.html) |
 | [FreeDoom 2]                     |   32 |     135 |    405 |     653 | full     | [v0.13.0](https://freedoom.github.io/download.html) -- tuning only covers UV but is complete for that difficulty. |
-| [Heretic]                        |   45 |     116 |    556 |     832 | basic    | Shadow of the Serpent Riders v1.3 |
+| [Heretic]                        |   47 |     117 |    591 |     877 | partial  | Shadow of the Serpent Riders v1.3 |
 | Hexen                            |      |         |        |         | missing  | Someone else is working on the logic for this. |
 | [Legacy of Rust]                 |   15 |     215 |    219 |     351 | problems | Fully tuned, but MAP14 is excluded until [this feature](https://github.com/UZDoom/UZDoom/issues/184) is implemented. |
 | [Master Levels for Doom II]      |   21 |     120 |    362 |     452 | full     | |

@@ -104,9 +104,12 @@ category small-tool: ArtiTorch ArtiTeleport;
 # are, so that the builtin RC can have different settings for different TCs?
 replacement Mace: MaceSpawner;
 
-# Ignore the Wings of Wrath since they are often needed for level progression
-# and the logic doesn't presently understand that.
-category none: ArtiFly;
+# Treat the wings of wrath like keys, now that the system supports that.
+category key: ArtiFly;
+# Give it a unique shape, color and tag.
+keyshape △ ▲: ArtiFly;
+keycolour gold: ArtiFly;
+tag ArtiFly: Wings of Wrath;
 
 # Tags for overlapping ammo and armour names. Based on the Heretic pickup messages.
 tag SilverShield Silver Shield;
